@@ -1,4 +1,4 @@
-JDAW provides a help command which generated the embeds for you. 
+JDAW provides a help command which generated the embeds for you. For information on how to writing a command, visit [[ Writing-commands ]]
 
 ## Navigation
 The help page is generated like a tree.
@@ -12,7 +12,7 @@ Just the "help" (with the correct prefix) writes a short description of the bot 
 
 The first argument of the help page specifies the help page of a command. For example "help botcheck" will print the help page of the BotCheck command. 
 
-TODO insert picture here
+![Example Usage in Discord](https://raw.githubusercontent.com/mspark/jdaw/ft_multiGuild/pictures/helppage.png)
 
 ## Configuration
 In order to use the help command you have to enable it by providing an implementation of `GlobalHelpCommand` as bean. By using the `@EnableHelpComponent` this is automatically done. 
