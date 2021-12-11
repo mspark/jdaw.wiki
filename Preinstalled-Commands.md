@@ -16,4 +16,12 @@ Replies with pong. Just for maintenance.
 ## Set Prefix
 
 # Disabling commands
+You can disable commands by excluding the package `de.mspark.jdaw.commands` from your component scan. This can look like this:
 
+```java
+@ComponentScan(
+    basePackages = { "de.mspark.jdaw", "ownpackage" },
+    excludeFilters = {@Filter(type = FilterType.REGEX, pattern="de.mspark.jdaw.commands.*")}
+)
+```
+If you want to disable single commands, you can use the FilterType: `@Filter(type = FilterType.ASSIGNABLE_TYPE, classes = PingCommand.class)`
