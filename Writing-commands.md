@@ -36,7 +36,7 @@ public class PingCommand extends Command {
  
     // spring dependency injection
     public PingCommand(JDAWConfig conf, GuildConfigService gc, JDAManager jdas) {
-        super(conf, gc, jdas, false);
+        super(conf, gc, jdas, DistributionSetting.MAIN_ONLY);
     }
 
     @Override
