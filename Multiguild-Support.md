@@ -6,10 +6,11 @@ Currently guild configuration contains:
 When guild support is enabled, the global configuration is always the default value until a guild administrator changes 
 
 ## Enabling per guild configuration
-Enabling the guild configuration is done by providing any implementation of the `de.mspark.example.jdaw.guild.GuildRepository` interface.
-You need to use springs `@Primary` and `@Component` annotation to enable it.  
+Enabling the guild configuration is done by providing any implementation of the `de.mspark.example.jdaw.guild.GuildRepository` interface. For providing bean, see this guide: https://www.baeldung.com/spring-bean
 
-The `GuildConfigService` component is accessable in each `Command` which make use of the guild config repository. 
+You can access the configuration via the `GuildConfigService` which is available via dependency injection in every command. 
+
+# Further Tips
 
 ## Spring Data
 The `GuildRepository` interface is designed to be compatible with springs `CrudRepository. Thus it can used to provide the bean. Below is an example how to enable it.
@@ -23,7 +24,6 @@ Requirements:
 Define bean:
 ```java
 @Repository
-@Primary
 public interface GuildCrudRepo extends CrudRepository<CustomGuildConf, Long>, GuildRepository {}
 ```
 
