@@ -17,7 +17,6 @@ The command properties is necessary to basic attributes of the command like need
 | botAdminOnly           | false         | If a command is executable by global admins only. The global admins aren't specific to a guild and provided by the JDAWConfig                                                   |
 | executableWihtoutArgs  | false         | Specifies if the command needs additional arguments. When set to false (default) the first argument can't be empty.                                                             |
 | description            | Mandatory     | Short description of the command. It is used the generated command overview (the help command).                                                                                 |
-| helpPage               | true          | Indicates if a help page should be generated for a command. The global help commands must be activated, otherwise this setting is ignored.                                      |
 | privateChatAllowed     | false         | If a command is accessible through private chat. When set to false (default) a command can only be executed on guilds.                                                          |
 
 ## `Command` class
@@ -31,12 +30,12 @@ Inside the command class you get the option to balance a command. Look (here)[to
 ## Full example
 ```java 
 
-@CommandProperties(trigger = "ping", description = "Replies with pong", helpPage = false, executableWihtoutArgs = true)
+@CommandProperties(trigger = "ping", description = "Replies with pong", executableWihtoutArgs = true)
 public class PingCommand extends Command {
  
     // spring dependency injection
-    public PingCommand(JDAWConfig conf, GuildConfigService gc, JDAManager jdas) {
-        super(conf, gc, jdas, DistributionSetting.MAIN_ONLY);
+    public PingCommand(GuildConfigService gc, JDAManager jdas) {
+        super(gc, jdas, DistributionSetting.MAIN_ONLY);
     }
 
     @Override
@@ -46,7 +45,7 @@ public class PingCommand extends Command {
 
     @Override
     protected MessageEmbed fullHelpPage() {
-        return null;
+        return new EmbedBuilder()......
     }
 
 }
