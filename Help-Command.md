@@ -17,13 +17,27 @@ The first argument of the help page specifies the help page of a command. For ex
 ## Configuration and Usage
 
 
-In order to use the help command you have to provide a bean for the `HelpConfig` interface. 
+In order to use the help command you have to provide an implementation of `HelpConfig` to the `JdawInstanceBuilder` via the ` enableHelpCpmmand(HelpConfig)` method. Then, if a concrete command overrides the `commandHelpPage()`-method, the given help page is shown in the global help page. See the example below.
+ 
 
 
 ```java
-    @Bean
+class TestCommand extends TextCommand {
+    //.....
+
+    @Override
+    public MessageEmbed commandHelpPage() {
+        return new EmbedBuilder().setDescription("Just a test command. See all arguments below:")
+                .addField(new Field("hallo", "The bot will reply with hallo!", false))
+                .build();
+    }
+
+}
+public class App {
+    private static JdawConfig ownConfig() { /* .... */ }
+
     // This enabled a global help command
-    public HelpConfig helpConfig() {
+    private static HelpConfig helpConfig() {
         return new HelpConfig() {
             
             @Override
@@ -38,6 +52,13 @@ In order to use the help command you have to provide a bean for the `HelpConfig`
         };
     }
 
+    public static void main(String[] args) {
+        new JdawInstanceBuilder(ownConfig())
+            .addCommand(new TestCommand())
+            .enableHelpCommand(helpConfig())
+            // more config....
+            .buildJdawInstance();
+    }
+}
 ```
-Then, if a concrete command overrides the `commandHelpPage()`-method, this help page is shown in the global help page and can be prompted. 
 
