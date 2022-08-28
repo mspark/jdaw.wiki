@@ -19,7 +19,7 @@ Check if all configured discord bots are on a guild. The command only works on t
 Replies with pong. 
 
 ## Set Prefix
-This command is not enabled by default and will only be available when manually enabled by providing an instance of `GuildRepository` to the `JdawInstanceBuilder#enableGuildSpecificSettings`.
+This command is not enabled by default and will only be available when manually enabled by providing an instance of `GuildRepository` to the `JdawInstanceBuilder#enableGuildSpecificSettings`. For more information see [[ Multiguild-Support ]].
 
 ## List
 The `mlist` command lists all the available commands regardless of whether a help page exists. 
