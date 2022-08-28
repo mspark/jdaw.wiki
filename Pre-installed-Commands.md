@@ -9,7 +9,7 @@ Pre-installed commands are mainly maintainance commands which can be useful for 
 |----------|--------------------------------|--------------------|------------|---|
 | botcheck | none                           | MANAGE_SERVER      |   YES      |   |
 | ping     | none                           | none               |   NO       |   |
-| ~~prefix~~   | ~~First: the new prefix~~  | ~~MANAGE_SERVER~~  |   NO       |   |
+| prefix   | First: the new prefix  | MANAGE_SERVER  |   NO       |   |
 | mlist     | none                          | IS BOT ADMIN       |   NO       |   |
 
 ## Botcheck
@@ -19,7 +19,7 @@ Check if all configured discord bots are on a guild. The command only works on t
 Replies with pong. 
 
 ## Set Prefix
-Since Version 4.0 this command is disabled. 
+This command is not enabled by default and will only be available when manually enabled by providing an instance of `GuildRepository` to the `JdawInstanceBuilder#enableGuildSpecificSettings`.
 
 ## List
 The `mlist` command lists all the available commands regardless of whether a help page exists. 
