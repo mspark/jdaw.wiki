@@ -39,13 +39,6 @@ Define bean:
 ```java
 @Repository
 interface GuildCrudRepo extends CrudRepository<SingleGuildSettings, Long>, GuildRepository {
-    
-    @Override
-    default SingleGuildSettings createAndSaveNew(Long guildId, String prefix) {
-        var setting = new SingleGuildSettings(guildId, prefix);
-        save(setting);
-        return setting;
-    }
 }
 ```
 
