@@ -1,4 +1,3 @@
-# Outdated
 
 The `Command` with the `CommandProperties` annotation provides an easy and fast method to create discord commands. All commands are spring components and thus they are available as bean.
 
