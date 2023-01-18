@@ -1,4 +1,3 @@
-## Outdated Page
 
 This page describes the setup and configuration of a bot which uses JDAW. 
 
