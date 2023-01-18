@@ -27,13 +27,13 @@ class ExampleCommand extends TextCommand [
 ```
 
 ## Spring Data
-The `GuildRepository` interface is designed to be compatible with springs `CrudRepository. Thus it can used to provide the bean. Below is an example how to enable it.
+The `GuildRepository` interface is designed to be compatible with springs `CrudRepository` . Further the Guild settings have JPA annotations so it is a valid datatype to use with `CrudRepository`.  
 
+Below is an example how to enable it.
 Requirements:
 - Spring data jpa as dependency
 - Spring boot as dependency
-- driver dependency (here H2)
-
+- driver dependency (here H2 - not shown)
 
 Define bean:
 ```java
@@ -50,6 +50,6 @@ Setup entity scan in main class:
 public class App {
     public static void main(String[] args) {
 ```
+Keep in mind to add your own package name if you have additional entities. 
 
-
-And then set the persistence backend in the application property. An example which uses a CrudRepository with H2 can be found here https://github.com/mspark/example-jdaw/tree/rf_springless/richExample_withSpring 
+For the last step, set the persistence backend in the application property. An example which uses a `CrudRepository` with H2 can be found here https://github.com/mspark/example-jdaw/tree/rf_springless/richExample_withSpring 
