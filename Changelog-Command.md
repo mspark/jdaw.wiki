@@ -1,6 +1,6 @@
 # Changelog
 
-JDAW has a simple changelog command inbuild. It looks like this:
+JDAW has a simple changelog (trigger: `changelog`) command inbuild. It looks like this:
 It can parse files with the following layout:
 ```
 Version 1.0.0
